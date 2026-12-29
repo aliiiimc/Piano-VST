@@ -1,0 +1,775 @@
+{
+  "credit": "Wurlitzer EP200 : Greg Sullivan, « E-Pianos », converti en SFZ par kinwie, https://github.com/sfzinstruments/GregSullivan.E-Pianos, CC BY 3.0 (http://creativecommons.org/licenses/by/3.0/).",
+  "name": "Wurlitzer EP200",
+  "velocity_layers": 4,
+  "zones": [
+    {
+      "file": "n033_v037.flac",
+      "gain_db": -9.800000190734863,
+      "hi": 35,
+      "hivel": 37,
+      "lo": 33,
+      "loop": [
+        97932,
+        106723
+      ],
+      "loop_t60": 18.0,
+      "lovel": 1,
+      "root_midi": 33,
+      "start_ms": 0,
+      "tune_cents": -5.0
+    },
+    {
+      "file": "n033_v037.flac",
+      "gain_db": -9.899999618530273,
+      "hi": 38,
+      "hivel": 37,
+      "lo": 36,
+      "loop": [
+        97932,
+        106723
+      ],
+      "loop_t60": 18.0,
+      "lovel": 1,
+      "root_midi": 33,
+      "start_ms": 0,
+      "tune_cents": -5.0
+    },
+    {
+      "file": "n044_v037.flac",
+      "gain_db": -12.300000190734863,
+      "hi": 47,
+      "hivel": 37,
+      "lo": 39,
+      "loop": [
+        155931,
+        166926
+      ],
+      "loop_t60": 18.0,
+      "lovel": 1,
+      "root_midi": 44,
+      "start_ms": 0,
+      "tune_cents": -8.0
+    },
+    {
+      "file": "n051_v037.flac",
+      "gain_db": -11.800000190734863,
+      "hi": 53,
+      "hivel": 37,
+      "lo": 48,
+      "loop": [
+        103710,
+        105398
+      ],
+      "loop_t60": 11.199999809265137,
+      "lovel": 1,
+      "root_midi": 51,
+      "start_ms": 0,
+      "tune_cents": -10.0
+    },
+    {
+      "file": "n056_v037.flac",
+      "gain_db": -12.800000190734863,
+      "hi": 59,
+      "hivel": 37,
+      "lo": 54,
+      "loop": [
+        43337,
+        44601
+      ],
+      "loop_t60": 10.199999809265137,
+      "lovel": 1,
+      "root_midi": 56,
+      "start_ms": 0,
+      "tune_cents": -12.0
+    },
+    {
+      "file": "n061_v037.flac",
+      "gain_db": -12.699999809265137,
+      "hi": 62,
+      "hivel": 37,
+      "lo": 60,
+      "loop": [
+        38932,
+        44020
+      ],
+      "loop_t60": 7.300000190734863,
+      "lovel": 1,
+      "root_midi": 61,
+      "start_ms": 0,
+      "tune_cents": -2.0
+    },
+    {
+      "file": "n067_v037.flac",
+      "gain_db": -13.5,
+      "hi": 68,
+      "hivel": 37,
+      "lo": 63,
+      "loop": [
+        38374,
+        41743
+      ],
+      "loop_t60": 5.699999809265137,
+      "lovel": 1,
+      "root_midi": 67,
+      "start_ms": 0,
+      "tune_cents": -2.0
+    },
+    {
+      "file": "n073_v037.flac",
+      "gain_db": -14.5,
+      "hi": 74,
+      "hivel": 37,
+      "lo": 69,
+      "loop": [
+        13607,
+        15748
+      ],
+      "loop_t60": 4.099999904632568,
+      "lovel": 1,
+      "root_midi": 73,
+      "start_ms": 0,
+      "tune_cents": -5.0
+    },
+    {
+      "file": "n079_v037.flac",
+      "gain_db": -13.0,
+      "hi": 80,
+      "hivel": 37,
+      "lo": 75,
+      "loop": [
+        26717,
+        29291
+      ],
+      "loop_t60": 3.0,
+      "lovel": 1,
+      "root_midi": 79,
+      "start_ms": 0,
+      "tune_cents": -8.0
+    },
+    {
+      "file": "n085_v037.flac",
+      "gain_db": -13.399999618530273,
+      "hi": 89,
+      "hivel": 37,
+      "lo": 81,
+      "loop": [
+        50562,
+        54699
+      ],
+      "loop_t60": 3.200000047683716,
+      "lovel": 1,
+      "root_midi": 85,
+      "start_ms": 0,
+      "tune_cents": 6.0
+    },
+    {
+      "file": "n092_v037.flac",
+      "gain_db": -13.0,
+      "hi": 96,
+      "hivel": 37,
+      "lo": 90,
+      "loop": [
+        34386,
+        36611
+      ],
+      "loop_t60": 3.0999999046325684,
+      "lovel": 1,
+      "root_midi": 92,
+      "start_ms": 0,
+      "tune_cents": 2.0
+    },
+    {
+      "file": "n033_v065.flac",
+      "gain_db": -9.899999618530273,
+      "hi": 35,
+      "hivel": 65,
+      "lo": 33,
+      "loop": [
+        114740,
+        123531
+      ],
+      "loop_t60": 18.0,
+      "lovel": 38,
+      "root_midi": 33,
+      "start_ms": 0,
+      "tune_cents": -5.0
+    },
+    {
+      "file": "n040_v065.flac",
+      "gain_db": -10.300000190734863,
+      "hi": 41,
+      "hivel": 65,
+      "lo": 36,
+      "loop": [
+        94999,
+        97129
+      ],
+      "loop_t60": 18.0,
+      "lovel": 38,
+      "root_midi": 40,
+      "start_ms": 0,
+      "tune_cents": -4.0
+    },
+    {
+      "file": "n045_v065.flac",
+      "gain_db": -10.199999809265137,
+      "hi": 47,
+      "hivel": 65,
+      "lo": 42,
+      "loop": [
+        101767,
+        103765
+      ],
+      "loop_t60": 13.5,
+      "lovel": 38,
+      "root_midi": 45,
+      "start_ms": 0,
+      "tune_cents": -2.0
+    },
+    {
+      "file": "n051_v065.flac",
+      "gain_db": -11.399999618530273,
+      "hi": 53,
+      "hivel": 65,
+      "lo": 48,
+      "loop": [
+        94360,
+        95770
+      ],
+      "loop_t60": 11.100000381469727,
+      "lovel": 38,
+      "root_midi": 51,
+      "start_ms": 0,
+      "tune_cents": -9.0
+    },
+    {
+      "file": "n056_v065.flac",
+      "gain_db": -11.300000190734863,
+      "hi": 59,
+      "hivel": 65,
+      "lo": 54,
+      "loop": [
+        115869,
+        116923
+      ],
+      "loop_t60": 10.399999618530273,
+      "lovel": 38,
+      "root_midi": 56,
+      "start_ms": 0,
+      "tune_cents": -8.0
+    },
+    {
+      "file": "n061_v065.flac",
+      "gain_db": -12.0,
+      "hi": 62,
+      "hivel": 65,
+      "lo": 60,
+      "loop": [
+        89564,
+        91312
+      ],
+      "loop_t60": 7.300000190734863,
+      "lovel": 38,
+      "root_midi": 61,
+      "start_ms": 0,
+      "tune_cents": 4.0
+    },
+    {
+      "file": "n066_v065.flac",
+      "gain_db": -12.199999809265137,
+      "hi": 68,
+      "hivel": 65,
+      "lo": 63,
+      "loop": [
+        64234,
+        65188
+      ],
+      "loop_t60": 5.800000190734863,
+      "lovel": 38,
+      "root_midi": 66,
+      "start_ms": 0,
+      "tune_cents": 7.0
+    },
+    {
+      "file": "n071_v065.flac",
+      "gain_db": -11.800000190734863,
+      "hi": 71,
+      "hivel": 65,
+      "lo": 69,
+      "loop": [
+        31373,
+        34310
+      ],
+      "loop_t60": 3.799999952316284,
+      "lovel": 38,
+      "root_midi": 71,
+      "start_ms": 0,
+      "tune_cents": -5.0
+    },
+    {
+      "file": "n073_v065.flac",
+      "gain_db": -12.5,
+      "hi": 74,
+      "hivel": 65,
+      "lo": 72,
+      "loop": [
+        44168,
+        46475
+      ],
+      "loop_t60": 3.799999952316284,
+      "lovel": 38,
+      "root_midi": 73,
+      "start_ms": 0,
+      "tune_cents": 3.0
+    },
+    {
+      "file": "n079_v065.flac",
+      "gain_db": -11.300000190734863,
+      "hi": 80,
+      "hivel": 65,
+      "lo": 75,
+      "loop": [
+        26717,
+        29291
+      ],
+      "loop_t60": 3.0,
+      "lovel": 38,
+      "root_midi": 79,
+      "start_ms": 0,
+      "tune_cents": -8.0
+    },
+    {
+      "file": "n085_v065.flac",
+      "gain_db": -11.300000190734863,
+      "hi": 89,
+      "hivel": 65,
+      "lo": 81,
+      "loop": [
+        50562,
+        54699
+      ],
+      "loop_t60": 3.200000047683716,
+      "lovel": 38,
+      "root_midi": 85,
+      "start_ms": 0,
+      "tune_cents": 6.0
+    },
+    {
+      "file": "n092_v065.flac",
+      "gain_db": -10.300000190734863,
+      "hi": 96,
+      "hivel": 65,
+      "lo": 90,
+      "loop": [
+        34386,
+        36611
+      ],
+      "loop_t60": 3.0999999046325684,
+      "lovel": 38,
+      "root_midi": 92,
+      "start_ms": 0,
+      "tune_cents": 2.0
+    },
+    {
+      "file": "n033_v089.flac",
+      "gain_db": -8.300000190734863,
+      "hi": 35,
+      "hivel": 89,
+      "lo": 33,
+      "loop": [
+        193581,
+        197583
+      ],
+      "loop_t60": 18.0,
+      "lovel": 66,
+      "root_midi": 33,
+      "start_ms": 0,
+      "tune_cents": -5.0
+    },
+    {
+      "file": "n036_v089.flac",
+      "gain_db": -8.699999809265137,
+      "hi": 38,
+      "hivel": 89,
+      "lo": 36,
+      "loop": [
+        209308,
+        217363
+      ],
+      "loop_t60": 18.0,
+      "lovel": 66,
+      "root_midi": 36,
+      "start_ms": 0,
+      "tune_cents": -7.0
+    },
+    {
+      "file": "n041_v089.flac",
+      "gain_db": -8.800000190734863,
+      "hi": 44,
+      "hivel": 89,
+      "lo": 39,
+      "loop": [
+        199039,
+        206582
+      ],
+      "loop_t60": 18.0,
+      "lovel": 66,
+      "root_midi": 41,
+      "start_ms": 0,
+      "tune_cents": -6.0
+    },
+    {
+      "file": "n047_v089.flac",
+      "gain_db": -10.399999618530273,
+      "hi": 50,
+      "hivel": 89,
+      "lo": 45,
+      "loop": [
+        161079,
+        169597
+      ],
+      "loop_t60": 16.0,
+      "lovel": 66,
+      "root_midi": 47,
+      "start_ms": 0,
+      "tune_cents": -8.0
+    },
+    {
+      "file": "n052_v089.flac",
+      "gain_db": -10.300000190734863,
+      "hi": 53,
+      "hivel": 89,
+      "lo": 51,
+      "loop": [
+        99463,
+        104259
+      ],
+      "loop_t60": 7.5,
+      "lovel": 66,
+      "root_midi": 52,
+      "start_ms": 0,
+      "tune_cents": -4.0
+    },
+    {
+      "file": "n056_v089.flac",
+      "gain_db": -10.699999809265137,
+      "hi": 59,
+      "hivel": 89,
+      "lo": 54,
+      "loop": [
+        107053,
+        109373
+      ],
+      "loop_t60": 10.699999809265137,
+      "lovel": 66,
+      "root_midi": 56,
+      "start_ms": 0,
+      "tune_cents": -11.0
+    },
+    {
+      "file": "n061_v089.flac",
+      "gain_db": -10.5,
+      "hi": 65,
+      "hivel": 89,
+      "lo": 60,
+      "loop": [
+        91171,
+        94668
+      ],
+      "loop_t60": 7.800000190734863,
+      "lovel": 66,
+      "root_midi": 61,
+      "start_ms": 0,
+      "tune_cents": -2.0
+    },
+    {
+      "file": "n068_v089.flac",
+      "gain_db": -11.300000190734863,
+      "hi": 71,
+      "hivel": 89,
+      "lo": 66,
+      "loop": [
+        112988,
+        119359
+      ],
+      "loop_t60": 7.900000095367432,
+      "lovel": 66,
+      "root_midi": 68,
+      "start_ms": 0,
+      "tune_cents": 0.0
+    },
+    {
+      "file": "n073_v089.flac",
+      "gain_db": -11.5,
+      "hi": 77,
+      "hivel": 89,
+      "lo": 72,
+      "loop": [
+        75676,
+        79337
+      ],
+      "loop_t60": 4.5,
+      "lovel": 66,
+      "root_midi": 73,
+      "start_ms": 0,
+      "tune_cents": 3.0
+    },
+    {
+      "file": "n079_v089.flac",
+      "gain_db": -10.800000190734863,
+      "hi": 80,
+      "hivel": 89,
+      "lo": 78,
+      "loop": [
+        39300,
+        41706
+      ],
+      "loop_t60": 3.0,
+      "lovel": 66,
+      "root_midi": 79,
+      "start_ms": 0,
+      "tune_cents": -7.0
+    },
+    {
+      "file": "n085_v089.flac",
+      "gain_db": -9.0,
+      "hi": 89,
+      "hivel": 89,
+      "lo": 81,
+      "loop": [
+        43816,
+        47953
+      ],
+      "loop_t60": 3.0,
+      "lovel": 66,
+      "root_midi": 85,
+      "start_ms": 0,
+      "tune_cents": 0.0
+    },
+    {
+      "file": "n092_v089.flac",
+      "gain_db": -9.5,
+      "hi": 96,
+      "hivel": 89,
+      "lo": 90,
+      "loop": [
+        43428,
+        46395
+      ],
+      "loop_t60": 3.0,
+      "lovel": 66,
+      "root_midi": 92,
+      "start_ms": 0,
+      "tune_cents": 0.0
+    },
+    {
+      "file": "n033_v127.flac",
+      "gain_db": -8.300000190734863,
+      "hi": 35,
+      "hivel": 127,
+      "lo": 33,
+      "loop": [
+        238855,
+        246068
+      ],
+      "loop_t60": 18.0,
+      "lovel": 90,
+      "root_midi": 33,
+      "start_ms": 0,
+      "tune_cents": -5.0
+    },
+    {
+      "file": "n036_v127.flac",
+      "gain_db": -9.199999809265137,
+      "hi": 38,
+      "hivel": 127,
+      "lo": 36,
+      "loop": [
+        221564,
+        228298
+      ],
+      "loop_t60": 18.0,
+      "lovel": 90,
+      "root_midi": 36,
+      "start_ms": 0,
+      "tune_cents": -7.0
+    },
+    {
+      "file": "n041_v127.flac",
+      "gain_db": -10.0,
+      "hi": 44,
+      "hivel": 127,
+      "lo": 39,
+      "loop": [
+        231215,
+        240300
+      ],
+      "loop_t60": 18.0,
+      "lovel": 90,
+      "root_midi": 41,
+      "start_ms": 0,
+      "tune_cents": -6.0
+    },
+    {
+      "file": "n047_v127.flac",
+      "gain_db": -10.100000381469727,
+      "hi": 50,
+      "hivel": 127,
+      "lo": 45,
+      "loop": [
+        160716,
+        169625
+      ],
+      "loop_t60": 16.0,
+      "lovel": 90,
+      "root_midi": 47,
+      "start_ms": 0,
+      "tune_cents": -8.0
+    },
+    {
+      "file": "n052_v127.flac",
+      "gain_db": -10.899999618530273,
+      "hi": 53,
+      "hivel": 127,
+      "lo": 51,
+      "loop": [
+        123442,
+        128518
+      ],
+      "loop_t60": 8.600000381469727,
+      "lovel": 90,
+      "root_midi": 52,
+      "start_ms": 0,
+      "tune_cents": -2.0
+    },
+    {
+      "file": "n056_v127.flac",
+      "gain_db": -9.5,
+      "hi": 59,
+      "hivel": 127,
+      "lo": 54,
+      "loop": [
+        135410,
+        140906
+      ],
+      "loop_t60": 10.699999809265137,
+      "lovel": 90,
+      "root_midi": 56,
+      "start_ms": 0,
+      "tune_cents": -8.0
+    },
+    {
+      "file": "n061_v127.flac",
+      "gain_db": -9.800000190734863,
+      "hi": 62,
+      "hivel": 127,
+      "lo": 60,
+      "loop": [
+        120791,
+        126373
+      ],
+      "loop_t60": 8.800000190734863,
+      "lovel": 90,
+      "root_midi": 61,
+      "start_ms": 0,
+      "tune_cents": 2.0
+    },
+    {
+      "file": "n064_v127.flac",
+      "gain_db": -10.0,
+      "hi": 65,
+      "hivel": 127,
+      "lo": 63,
+      "loop": [
+        110776,
+        112513
+      ],
+      "loop_t60": 7.199999809265137,
+      "lovel": 90,
+      "root_midi": 64,
+      "start_ms": 0,
+      "tune_cents": -3.0
+    },
+    {
+      "file": "n067_v127.flac",
+      "gain_db": -10.199999809265137,
+      "hi": 68,
+      "hivel": 127,
+      "lo": 66,
+      "loop": [
+        75195,
+        78010
+      ],
+      "loop_t60": 6.099999904632568,
+      "lovel": 90,
+      "root_midi": 67,
+      "start_ms": 0,
+      "tune_cents": 3.0
+    },
+    {
+      "file": "n073_v127.flac",
+      "gain_db": -9.399999618530273,
+      "hi": 77,
+      "hivel": 127,
+      "lo": 69,
+      "loop": [
+        65210,
+        66961
+      ],
+      "loop_t60": 3.700000047683716,
+      "lovel": 90,
+      "root_midi": 73,
+      "start_ms": 0,
+      "tune_cents": -1.0
+    },
+    {
+      "file": "n079_v127.flac",
+      "gain_db": -9.600000381469727,
+      "hi": 80,
+      "hivel": 127,
+      "lo": 78,
+      "loop": [
+        34062,
+        36021
+      ],
+      "loop_t60": 3.0,
+      "lovel": 90,
+      "root_midi": 79,
+      "start_ms": 0,
+      "tune_cents": -7.0
+    },
+    {
+      "file": "n085_v127.flac",
+      "gain_db": -8.0,
+      "hi": 89,
+      "hivel": 127,
+      "lo": 81,
+      "loop": [
+        43816,
+        47953
+      ],
+      "loop_t60": 3.0,
+      "lovel": 90,
+      "root_midi": 85,
+      "start_ms": 0,
+      "tune_cents": 0.0
+    },
+    {
+      "file": "n092_v127.flac",
+      "gain_db": -8.300000190734863,
+      "hi": 96,
+      "hivel": 127,
+      "lo": 90,
+      "loop": [
+        43428,
+        46395
+      ],
+      "loop_t60": 3.0,
+      "lovel": 90,
+      "root_midi": 92,
+      "start_ms": 0,
+      "tune_cents": 0.0
+    }
+  ]
+}

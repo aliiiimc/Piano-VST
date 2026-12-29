@@ -1,0 +1,51 @@
+Tine73 2.0 - pianos, claviers vintage et synthés pour Mac (puce Apple, macOS 11 ou plus récent)
+
+INSTALLER
+1. Glisser Tine73 dans Applications, puis l'ouvrir.
+2. Si macOS la bloque (application non vérifiée par Apple) : cliquer sur
+   Terminé, puis Réglages Système > Confidentialité et sécurité >
+   Ouvrir quand même.
+3. Brancher le MPK Mini 3 : il est détecté automatiquement.
+
+JOUER
+Potards 1 à 8 (CC 70 à 77) : volume, trémolo, vitesse, réverbe, toucher,
+brillance, chorus, écho. Clic droit sur un réglage pour l'associer à un autre.
+Pads : choisissent tes favoris, dans l'ordre de la liste.
+Joystick : hauteur, et Leslie rapide vers le haut.
+Toucher léger : plus il est élevé, moins il faut appuyer fort.
+Force constante : toutes les notes au même volume.
+Basses et lead : une seule note à la fois, c'est normal.
+
+RÉGLAGES
+Cmd+S enregistre le son actuel dans « Mes réglages ».
+Tout est gardé dans ~/Library/Application Support/Tine73.
+Tine73 n'utilise ni Internet ni le micro.
+
+Hugo Kant : « Fender Rhodes Seventy Three » v1.2, licence CC BY 3.0
+https://hugokant.com/samples/fender-rhodes
+Utilisé par : Hugo Kant, Lo-fi, Ambient
+
+Jeff Learman : « jRhodes3d », licence CC BY 4.0
+https://github.com/sfzinstruments/jlearman.jRhodes3d
+Utilisé par : jRhodes3d, Soul 70, Phaser jazz, Saturé
+
+Greg Sullivan : « E-Pianos » (Wurlitzer EP200, Hohner Pianet T, Yamaha CP80), converti en SFZ par kinwie, licence CC BY 3.0
+https://github.com/sfzinstruments/GregSullivan.E-Pianos
+Utilisé par : Wurlitzer EP200, Pianet T, CP80
+
+Alexander Holm : « Salamander Grand Piano » V3 (Yamaha C5), licence CC BY 3.0
+https://github.com/sfzinstruments/SalamanderGrandPiano
+Utilisé par : Piano à queue, Piano cinéma
+
+Versilian Studios : « Versilian Community Sample Library » (piano droit Yamaha), CC0 1.0, domaine public
+https://github.com/sgossner/VCSL
+Utilisé par : Piano droit, Piano feutré, Piano lo-fi
+
+Modifications apportées aux enregistrements : sélection de notes et de nuances, conversion en FLAC 16 bits, coupe des silences, niveaux, justesse, transposition et effets.
+
+Textes des licences
+CC BY 3.0 : https://creativecommons.org/licenses/by/3.0/
+CC BY 4.0 : https://creativecommons.org/licenses/by/4.0/
+CC0 1.0 : https://creativecommons.org/publicdomain/zero/1.0/
+
+Les autres sons sont calculés par Tine73. Les noms Rhodes, Fender, Wurlitzer, Hohner, Pianet, Clavinet, Yamaha et Leslie appartiennent à leurs propriétaires ; Tine73 n'est pas lié à eux.
