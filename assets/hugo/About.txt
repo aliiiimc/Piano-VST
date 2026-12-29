@@ -1,0 +1,15 @@
+Hugo Kant - Fender Rhodes 1.2
+http://hugokant.com/samples/
+
+Patchs : 
+
+HK Fender Rhodes Ableton Instrument.adgHK Fender Rhodes Ableton Sampler.adv
+HK Fender Rhodes.nki
+
+Samples : 
+
+Fender A2.AIFFender A#2.AIFFender A#3.AIFFender A#4.AIFFender A3.AIFFender A4.AIFFender B2.AIFFender B4.AIFFender C3.AIFFender C5.AIFFender D#2.AIFFender D#4.AIFFender D#5.AIFFender D2.AIFFender D3.AIFFender D4.AIFFender D5.AIFFender E2.AIFFender E3.AIFFender E5.AIFFender F#4.AIFFender F#5.AIFFender F2.AIFFender F4.AIFFender F5.AIFFender G#2.AIFFender G#3.AIFFender G#4.AIFFender G2.AIFFender G3.AIFFender G4.AIFFender G5.AIF
+
+Licence : CC BY 3.0
+This work is licensed under the Creative Commons Attribution 3.0 Unported License.
+To view a copy of this license, visit http://creativecommons.org/licenses/by/3.0/ or send a letter to Creative Commons, 444 Castro Street, Suite 900, Mountain View, California, 94041, USA.
