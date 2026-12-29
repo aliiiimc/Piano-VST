@@ -1,3 +1,5 @@
+<img src="docs/icone.png" width="128" alt="Icône de Tine73">
+
 # Tine73
 
 Pianos électriques, claviers vintage, pianos acoustiques et synthés pour Mac, à jouer avec un clavier MIDI.
