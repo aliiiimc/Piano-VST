@@ -1,7 +1,10 @@
 #![allow(non_snake_case)]
+// Windows : pas de fenêtre de console derrière l'application.
+#![cfg_attr(windows, windows_subsystem = "windows")]
 mod audio;
 mod menu;
 mod midi;
+mod platform;
 mod widgets;
 use crossbeam_channel::{bounded, Receiver, Sender};
 use eframe::egui::{self, vec2, Color32, Frame, Margin, RichText, Stroke};
@@ -25,7 +28,7 @@ impl App {
     fn new(cc: &eframe::CreationContext) -> Self {
         style(&cc.egui_ctx);
         // Au premier lancement, on oublie la petite fenêtre de la 1.1.
-        if !Library::default_path().exists() { cc.egui_ctx.send_viewport_cmd(egui::ViewportCommand::InnerSize(vec2(1180.0, 780.0))); cc.egui_ctx.send_viewport_cmd(egui::ViewportCommand::OuterPosition(egui::pos2(130.0, 50.0))); }
+        if cfg!(target_os = "macos") && !Library::default_path().exists() { cc.egui_ctx.send_viewport_cmd(egui::ViewportCommand::InnerSize(vec2(1180.0, 780.0))); cc.egui_ctx.send_viewport_cmd(egui::ViewportCommand::OuterPosition(egui::pos2(130.0, 50.0))); }
         let path = Library::default_path();
         let (lib, warn) = Library::load(&path);
         let first = lib.is_none();
@@ -44,6 +47,10 @@ impl App {
         a.sync(&cc.egui_ctx);
         a
     }
+    /// Taille du tampon audio : celle demandée sur Mac, celle constatée sous Windows, qui impose la sienne.
+    fn latency(&self, a: &audio::Audio) -> Option<u32> {
+        if cfg!(target_os = "macos") { a.buffer } else { Some(self.meter.frames.load(Relaxed)).filter(|n| *n > 0) }
+    }
     fn say(&mut self, s: impl Into<String>) { self.notice = Some((s.into(), Instant::now())); }
     fn send(&self, m: Msg) { let _ = self.tx.try_send(m); }
     fn panic(&mut self) { self.send(Msg::Panic); for k in self.keys.iter() { k.store(0, Relaxed); } }
@@ -51,6 +58,7 @@ impl App {
     fn open_audio(&mut self) {
         self.audio = Err(String::new());
         self.meter.lost.store(false, Relaxed);
+        self.meter.frames.store(0, Relaxed);
         self.retry = Instant::now();
         let (tx, rx) = bounded(1024);
         self.outputs = audio::outputs();
@@ -128,11 +136,11 @@ impl App {
                 midi::Ui::Program(n) => if let Some(s) = SOUNDS.get(n as usize) { self.select(s.id, ctx); },
             }
         }
-        for c in self.menu.as_ref().map(|m| m.poll()).unwrap_or_default() { self.command(c, ctx); }
+        for c in self.menu.as_ref().map(|m| m.poll(ctx)).unwrap_or_default() { self.command(c, ctx); }
         if (self.meter.lost.load(Relaxed) || self.audio.is_err()) && self.retry.elapsed() > Duration::from_secs(3) { self.open_audio(); }
         if self.midi.due() {
             self.scan(ctx);
-            // Casque branché ou débranché : on suit la sortie du Mac.
+            // Casque branché ou débranché : on suit la sortie du système.
             if self.lib.output.is_none() && self.audio.is_ok() && audio::default_output() != self.default_out { self.open_audio(); }
         }
         if self.lib != self.saved && self.changed.is_none() { self.changed = Some(Instant::now()); }
@@ -159,7 +167,7 @@ impl App {
                 match self.lib.import(&p) { Ok(n) => self.say(if n == 1 { "1 réglage ajouté dans « Mes réglages ».".into() } else { format!("{n} réglages ajoutés dans « Mes réglages ».") }), Err(e) => self.say(format!("Import impossible : {e}.")) }
             },
             Cmd::Export => {
-                if self.lib.presets.is_empty() { self.say("Enregistre d'abord un réglage (Cmd+S), puis exporte-le."); return; }
+                if self.lib.presets.is_empty() { self.say(format!("Enregistre d'abord un réglage ({}), puis exporte-le.", platform::SAVE_KEY)); return; }
                 if let Some(p) = rfd::FileDialog::new().set_title("Exporter mes réglages").set_file_name("Mes réglages Tine73.json").save_file() {
                     let ids: Vec<String> = self.lib.presets.iter().map(|p| p.id.clone()).collect();
                     match self.lib.export(&ids, &p) { Ok(()) => self.say("Réglages exportés."), Err(e) => self.say(format!("Export impossible : {e}")) }
@@ -371,13 +379,13 @@ impl App {
         let (mut out, mut buf, mut midi) = (self.lib.output.clone(), self.lib.buffer, self.lib.midi.clone());
         egui::Grid::new("prefs").num_columns(2).spacing([18.0, 12.0]).show(ui, |ui| {
             ui.label("Sortie audio");
-            egui::ComboBox::from_id_salt("sortie").width(300.0).selected_text(out.clone().unwrap_or("Celle du Mac".into())).show_ui(ui, |ui| {
-                ui.selectable_value(&mut out, None, "Celle du Mac");
+            egui::ComboBox::from_id_salt("sortie").width(300.0).selected_text(out.clone().unwrap_or(platform::SYSTEM_OUTPUT.into())).show_ui(ui, |ui| {
+                ui.selectable_value(&mut out, None, platform::SYSTEM_OUTPUT);
                 for o in &self.outputs { ui.selectable_value(&mut out, Some(o.clone()), o); }
             });
             ui.end_row();
             ui.label("Réactivité");
-            egui::ComboBox::from_id_salt("tampon").width(300.0).selected_text(buffer(buf)).show_ui(ui, |ui| for b in [64, 128, 256, 512, 1024] { ui.selectable_value(&mut buf, b, buffer(b)); });
+            egui::ComboBox::from_id_salt("tampon").width(300.0).selected_text(platform::buffer_name(buf)).show_ui(ui, |ui| for b in platform::BUFFERS { ui.selectable_value(&mut buf, *b, platform::buffer_name(*b)); });
             ui.end_row();
             ui.label("Clavier MIDI");
             egui::ComboBox::from_id_salt("midi").width(300.0).selected_text(midi.clone().unwrap_or("Automatique".into())).show_ui(ui, |ui| {
@@ -397,10 +405,6 @@ impl App {
     }
 }
 
-fn buffer(b: u32) -> String {
-    let t = match b { 64 => "Très rapide", 128 => "Rapide", 256 => "Normale", 512 => "Lente", _ => "Très lente" };
-    format!("{t} ({:.0} ms)", b as f32 / 48.0)
-}
 /// Minuscules sans accents, pour la recherche.
 fn plain(s: &str) -> String {
     s.trim().to_lowercase().chars().map(|c| match c { 'é' | 'è' | 'ê' | 'ë' => 'e', 'à' | 'â' => 'a', 'î' | 'ï' => 'i', 'ô' => 'o', 'ù' | 'û' => 'u', 'ç' => 'c', c => c }).collect()
@@ -415,6 +419,11 @@ impl eframe::App for App {
         let peak = f32::from_bits(self.meter.peak.swap(0, Relaxed));
         self.level = peak.max(self.level * 0.86);
 
+        #[cfg(not(target_os = "macos"))]
+        {
+            let hit = egui::TopBottomPanel::top("menus").frame(Frame::none().fill(BG).inner_margin(Margin::symmetric(12.0, 2.0))).show(ctx, |ui| self.menu.as_ref().and_then(|m| m.show(ui))).inner;
+            if let Some(c) = hit { self.command(c, ctx); }
+        }
         egui::TopBottomPanel::top("haut").frame(Frame::none().fill(SIDE).inner_margin(Margin::symmetric(18.0, 10.0))).show(ctx, |ui| ui.horizontal(|ui| {
             ui.label(RichText::new("Tine73").font(bold(22.0)));
             ui.add_space(14.0);
@@ -433,9 +442,9 @@ impl eframe::App for App {
                 ui.label(RichText::new(m).small());
                 ui.add_space(12.0);
                 dot(ui, self.audio.is_ok());
-                let a = match &self.audio { Ok(a) => format!("Son : {}{}", a.name, a.buffer.map_or(String::new(), |b| format!(", {:.0} ms", b as f32 * 1000.0 / a.rate as f32))), Err(e) => format!("Pas de son : {e}") };
+                let a = match &self.audio { Ok(a) => format!("Son : {}{}", a.name, self.latency(a).map_or(String::new(), |b| format!(", {:.0} ms", b as f32 * 1000.0 / a.rate as f32))), Err(e) => format!("Pas de son : {e}") };
                 ui.label(RichText::new(a).small());
-                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| ui.label(RichText::new("Clavier du Mac : Q S D F G H J K, octave W et X").small().color(SOFT)));
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| ui.label(RichText::new(format!("{} : Q S D F G H J K, octave W et X", platform::KEYBOARD)).small().color(SOFT)));
             });
             ui.add_space(4.0);
             let k = keyboard(ui, &self.keys, hue, 120.0);
@@ -471,7 +480,9 @@ impl eframe::App for App {
 
 fn main() {
     let v = egui::ViewportBuilder::default().with_title("Tine73").with_inner_size([1180.0, 800.0]).with_min_inner_size([960.0, 620.0]);
-    if let Err(e) = eframe::run_native("Tine73", eframe::NativeOptions { viewport: v, ..Default::default() }, Box::new(|cc| Ok(Box::new(App::new(cc))))) {
+    #[cfg(windows)]
+    let v = match eframe::icon_data::from_png_bytes(include_bytes!("../outils/icone-windows.png")) { Ok(i) => v.with_icon(i), Err(_) => v };
+    if let Err(e) = eframe::run_native("Tine73", eframe::NativeOptions { viewport: v, centered: cfg!(windows) && !Library::default_path().exists(), ..Default::default() }, Box::new(|cc| Ok(Box::new(App::new(cc))))) {
         rfd::MessageDialog::new().set_level(rfd::MessageLevel::Error).set_title("Tine73 n'a pas pu démarrer").set_description(e.to_string()).show();
     }
 }

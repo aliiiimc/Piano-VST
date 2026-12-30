@@ -1,0 +1,4 @@
+# Windows : le programme contient tout ce dont il a besoin, sans installer Visual C++ (crt-static).
+# SSE4.1, présent sur tous les PC depuis 2011, rend l'orgue plusieurs fois plus léger à calculer.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static,+sse4.1"]

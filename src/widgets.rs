@@ -18,14 +18,12 @@ pub fn style(ctx: &egui::Context) {
     let base = f.families[&FontFamily::Proportional].clone();
     let mut heavy = base.clone();
     // Police du système si elle est là ; sinon, celle d'egui.
-    if let Ok(b) = std::fs::read("/System/Library/Fonts/Avenir Next.ttc") {
-        if b.len() > 16 && &b[..4] == b"ttcf" && u32::from_be_bytes([b[8], b[9], b[10], b[11]]) >= 8 {
-            for (n, i, list) in [("moyen", 5, f.families.get_mut(&FontFamily::Proportional).unwrap()), ("gras", 2, &mut heavy)] {
-                let mut d = egui::FontData::from_owned(b.clone());
-                d.index = i;
-                f.font_data.insert(n.into(), d);
-                list.insert(0, n.into());
-            }
+    if let Some([medium, strong]) = crate::platform::fonts() {
+        for (n, (b, i), list) in [("moyen", medium, f.families.get_mut(&FontFamily::Proportional).unwrap()), ("gras", strong, &mut heavy)] {
+            let mut d = egui::FontData::from_owned(b);
+            d.index = i;
+            f.font_data.insert(n.into(), d);
+            list.insert(0, n.into());
         }
     }
     f.families.insert(FontFamily::Name("gras".into()), heavy);

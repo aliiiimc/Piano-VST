@@ -5,10 +5,12 @@ use std::sync::{atomic::{AtomicBool, AtomicU32, Ordering::Relaxed}, Arc};
 use tine73_engine::{Engine, Msg};
 
 #[derive(Default)]
-pub struct Meter { pub peak: AtomicU32, pub lost: AtomicBool }
+pub struct Meter { pub peak: AtomicU32, pub lost: AtomicBool, /// Plus grand bloc demandé par le système : la vraie taille du tampon sous Windows.
+    pub frames: AtomicU32 }
 
 /// cpal référence cette fonction (capture du son système, jamais utilisée ici), absente avant macOS 14.2 :
 /// la définir localement permet à l'application de s'ouvrir sur les versions antérieures.
+#[cfg(target_os = "macos")]
 #[no_mangle]
 pub extern "C" fn AudioHardwareDestroyProcessTap(_tap: u32) -> i32 { -4 }
 
@@ -52,6 +54,7 @@ fn stream<T: cpal::SizedSample + cpal::FromSample<f32>>(dev: &cpal::Device, cfg:
     let mut buf = [0.0f32; 512];
     let err = m.clone();
     dev.build_output_stream(cfg, move |out: &mut [T], _| {
+        m.frames.fetch_max((out.len() / ch) as u32, Relaxed);
         while let Ok(x) = rx.try_recv() { eng.handle(x); }
         let mut peak = f32::from_bits(m.peak.load(Relaxed));
         for part in out.chunks_mut(256 * ch) {

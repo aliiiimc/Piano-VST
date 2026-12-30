@@ -1,11 +1,20 @@
-Tine73 2.0 - pianos, claviers vintage et synthés pour Mac (puce Apple, macOS 11 ou plus récent)
+Tine73 2.0 - pianos, claviers vintage et synthés
+Mac (puce Apple, macOS 11 ou plus récent) et Windows 10 ou 11 (64 bits)
 
-INSTALLER
+INSTALLER SUR MAC
 1. Glisser Tine73 dans Applications, puis l'ouvrir.
 2. Si macOS la bloque (application non vérifiée par Apple) : cliquer sur
    Terminé, puis Réglages Système > Confidentialité et sécurité >
    Ouvrir quand même.
 3. Brancher le MPK Mini 3 : il est détecté automatiquement.
+
+INSTALLER SUR WINDOWS
+1. Extraire tout le fichier zip, par exemple dans Documents. Garder le dossier
+   « sons » à côté de Tine73.exe.
+2. Ouvrir Tine73.exe. Si Windows affiche un avertissement (application non
+   signée) : Informations complémentaires > Exécuter quand même.
+3. Brancher le MPK Mini 3 : il est détecté automatiquement. S'il est déjà
+   utilisé par un autre logiciel de musique, fermer ce logiciel.
 
 JOUER
 Potards 1 à 8 (CC 70 à 77) : volume, trémolo, vitesse, réverbe, toucher,
@@ -17,8 +26,9 @@ Force constante : toutes les notes au même volume.
 Basses et lead : une seule note à la fois, c'est normal.
 
 RÉGLAGES
-Cmd+S enregistre le son actuel dans « Mes réglages ».
-Tout est gardé dans ~/Library/Application Support/Tine73.
+Cmd+S (Mac) ou Ctrl+S (Windows) enregistre le son actuel dans « Mes réglages ».
+Tout est gardé dans ~/Library/Application Support/Tine73 (Mac)
+ou %APPDATA%\Tine73 (Windows).
 Tine73 n'utilise ni Internet ni le micro.
 
 Hugo Kant : « Fender Rhodes Seventy Three » v1.2, licence CC BY 3.0

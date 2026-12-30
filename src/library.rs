@@ -38,7 +38,9 @@ const FORMAT: &str = "tine73-reglages";
 
 impl Library {
     pub fn default_path() -> PathBuf {
-        PathBuf::from(std::env::var_os("HOME").unwrap_or_default()).join("Library/Application Support/Tine73/bibliotheque.json")
+        let dir = if cfg!(windows) { PathBuf::from(std::env::var_os("APPDATA").unwrap_or_default()) }
+            else { PathBuf::from(std::env::var_os("HOME").unwrap_or_default()).join("Library/Application Support") };
+        dir.join("Tine73").join("bibliotheque.json")
     }
     /// Lit la bibliothèque. Un fichier illisible est mis de côté, jamais effacé.
     pub fn load(p: &Path) -> (Option<Self>, Option<String>) {
@@ -70,7 +72,7 @@ impl Library {
         self.favorites.retain(known);
         self.edits.retain(|k, _| known(k));
         if !known(&self.current) { self.current = "hugo".into(); }
-        if ![64, 128, 256, 512, 1024].contains(&self.buffer) { self.buffer = 256; }
+        if ![64, 128, 256, 512, 1024, 2048, 4096].contains(&self.buffer) { self.buffer = 256; }
         self
     }
     /// Reprend les réglages de la version 1.1.

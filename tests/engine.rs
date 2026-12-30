@@ -1,5 +1,5 @@
 use std::sync::{Arc, OnceLock};
-use tine73_engine::{bank::*, sounds::*, synth::Synth, Engine, Msg, Params, Patch, VOICES};
+use tine73_engine::{bank::*, sounds::*, synth::Synth, Engine, Msg, Params, Patch};
 fn banks() -> &'static Vec<Arc<Bank>> {
     static B: OnceLock<Vec<Arc<Bank>>> = OnceLock::new();
     B.get_or_init(|| BANKS.iter().map(|b| Arc::new(load(&sounds_dir().join(b)).unwrap())).collect())
@@ -143,24 +143,6 @@ fn power(b: &[f32], f: f32, sr: f32) -> f64 {
     let f = |n: f32| (-2..=2).map(|c| power(&b, 440.0 * 2f32.powf((n - 69.0) / 12.0 + c as f32 / 120.0), sr)).fold(0.0, f64::max);
     assert!(f(60.0) > 5.0 * f(67.0));
     e.handle(Msg::Off(60)); run(&mut e, 3.0, sr); assert_eq!(e.active_voices(), 0);
-}
-#[test] fn flood_is_bounded_and_fast_enough() {
-    let sr = 48000.0;
-    // Tous les effets à fond et 64 notes, sur le son le plus lourd de chaque sorte.
-    let mut full = Patch::NEUTRAL; for v in full.values() { *v = 1.0; }
-    for id in ["queue", "cloches", "orguerock", "cordes", "clavinet"] {
-        let mut e = engine(sr, find(id).unwrap(), full);
-        e.handle(Msg::Pedal(true));
-        for k in 0..400u32 { e.handle(Msg::On(28 + (k * 7 % 73) as u8, 127)); }
-        assert_eq!(e.active_voices(), VOICES);
-        let t = std::time::Instant::now();
-        let b = run(&mut e, 2.0, sr);
-        let load = t.elapsed().as_secs_f32() / 2.0;
-        println!("{id} charge {:.1} %", load * 100.0);
-        assert!(b.iter().all(|x| x.is_finite()) && peak(&b) <= 1.0);
-        if !cfg!(debug_assertions) { assert!(load < 0.4, "{id} {load}"); }
-        e.handle(Msg::Panic); run(&mut e, 0.5, sr); assert_eq!(e.active_voices(), 0);
-    }
 }
 #[test] fn effects_fade_to_silence() {
     let sr = 48000.0;

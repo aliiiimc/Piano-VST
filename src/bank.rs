@@ -30,10 +30,11 @@ struct MZ { file: String, root_midi: u8, lo: u8, hi: u8, #[serde(default = "one"
     #[serde(default = "max")] hivel: u8, tune_cents: f32, gain_db: f32, start_ms: f32,
     #[serde(default, rename = "loop")] repeat: Option<(usize, usize)>, #[serde(default)] loop_t60: f32 }
 
-/// Dans l'application : Contents/Resources/sons ; pendant le développement : assets.
+/// Mac : Contents/Resources/sons ; Windows : dossier « sons » à côté du programme ; pendant le développement : assets.
 pub fn sounds_dir() -> PathBuf {
     if let Ok(exe) = std::env::current_exe() {
-        if let Some(p) = exe.parent().and_then(|p| p.parent()).map(|p| p.join("Resources/sons")) { if p.is_dir() { return p; } }
+        let p = if cfg!(target_os = "macos") { exe.parent().and_then(|p| p.parent()).map(|p| p.join("Resources/sons")) } else { exe.parent().map(|p| p.join("sons")) };
+        if let Some(p) = p { if p.is_dir() { return p; } }
     }
     PathBuf::from(concat!(env!("CARGO_MANIFEST_DIR"), "/assets"))
 }

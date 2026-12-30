@@ -2,7 +2,7 @@
 
 # Tine73
 
-Pianos électriques, claviers vintage, pianos acoustiques et synthés pour Mac, à jouer avec un clavier MIDI.
+Pianos électriques, claviers vintage, pianos acoustiques et synthés pour macOS et Windows, à jouer avec un clavier MIDI.
 
 ![Fenêtre de Tine73](docs/apercu.jpg)
 
@@ -16,6 +16,10 @@ Tine73 est une application autonome. Ce n'est pas encore un plugin VST utilisabl
 
 ## Construire l'application
 
+Le même code sert aux deux systèmes.
+
+### macOS
+
 Il faut un Mac à puce Apple, [Rust](https://rustup.rs) et les outils en ligne de commande d'Apple.
 
 ```bash
@@ -24,7 +28,17 @@ Il faut un Mac à puce Apple, [Rust](https://rustup.rs) et les outils en ligne d
 
 L'application est créée dans `dist/Tine73.app`. Elle n'est pas validée par Apple : sur un autre Mac, il peut falloir passer par Réglages Système > Confidentialité et sécurité > Ouvrir quand même.
 
-Lancer les tests :
+### Windows
+
+Il faut Windows 10 ou 11 (64 bits), [Rust](https://rustup.rs) et les [outils de compilation C++ de Visual Studio](https://visualstudio.microsoft.com/fr/visual-cpp-build-tools/).
+
+```powershell
+powershell -ExecutionPolicy Bypass -File outils\construire.ps1
+```
+
+L'application est créée dans `dist\Tine73-Windows`, avec une archive zip à partager. Le dossier `sons` doit rester à côté de `Tine73.exe`. Le programme n'est pas signé : au premier lancement, Windows peut afficher un avertissement (Informations complémentaires > Exécuter quand même).
+
+### Tests
 
 ```bash
 cargo test --release
@@ -43,7 +57,9 @@ Le mode d'emploi est dans [LISEZMOI.txt](LISEZMOI.txt).
 | `src/library.rs` | Réglages, favoris et préférences |
 | `src/main.rs`, `src/widgets.rs`, `src/menu.rs` | Interface |
 | `src/audio.rs`, `src/midi.rs` | Sortie audio et clavier MIDI |
-| `examples/` | Outils : préparation des sons, mesures, icône, morceau de démonstration |
+| `src/platform.rs` | Différences entre macOS et Windows |
+| `outils/construire.sh`, `outils/construire.ps1` | Construction pour macOS, pour Windows |
+| `examples/` | Outils : préparation des sons, mesures, icône, morceau de démonstration (`preparer` et `faux_mpk` : Mac seulement) |
 
 ## Crédits des enregistrements
 

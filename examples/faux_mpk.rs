@@ -1,6 +1,10 @@
 //! Simule un MPK Mini 3 pour vérifier l'application sans le clavier. Lit des messages « 90 60 100 » ou « attendre 500 » sur l'entrée.
-use midir::os::unix::VirtualOutput;
+//! Mac seulement : Windows ne permet pas de créer un clavier MIDI virtuel sans pilote.
+#[cfg(not(unix))]
+fn main() { eprintln!("Cet outil ne fonctionne que sur Mac."); }
+#[cfg(unix)]
 fn main() {
+    use midir::os::unix::VirtualOutput;
     let mut c = midir::MidiOutput::new("Faux MPK").unwrap().create_virtual("MPK mini 3").unwrap();
     for l in std::io::stdin().lines().map(|l| l.unwrap()) {
         let w: Vec<&str> = l.split_whitespace().collect();

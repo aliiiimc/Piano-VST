@@ -164,16 +164,20 @@ impl State {
                 let f = RATIO.map(|q| { let mut f = f0 * q; while f > 6200.0 { f *= 0.5; } f / sr });
                 let env = Adsr(0.002, 1.0, 1.0, 0.03 * rel_mul);
                 let pc = if *third { 4 } else { 3 };
+                // Déclins de la percussion et du clic : calculés une fois par bloc, puis prolongés par multiplication.
+                let decay = |t: f32| ((-self.t / t).exp(), (-1.0 / (t * sr)).exp());
+                let ((mut hit, k_hit), (mut tick, k_tick)) = (decay(0.22), decay(0.004));
                 for i in 0..n {
                     let a = self.amp.run(env, rel, sr);
                     self.t += 1.0 / sr;
+                    hit *= k_hit; tick *= k_tick;
                     let mut y = 0.0;
                     for j in 0..9 {
                         self.ph[j] = (self.ph[j] + f[j]).fract();
-                        let b = bars[j] + if j == pc { perc * (-self.t / 0.22).exp() } else { 0.0 };
+                        let b = bars[j] + if j == pc { perc * hit } else { 0.0 };
                         if b > 0.0 { y += b * sin1(self.ph[j]); }
                     }
-                    let c = self.white() * click * (-self.t / 0.004).exp();
+                    let c = self.white() * click * tick;
                     self.z += 0.4 * (c - self.z);
                     let y = (y * 0.25 + self.z) * a * gain;
                     l[i] += y; r[i] += y;
