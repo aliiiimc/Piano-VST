@@ -11,7 +11,7 @@ rm -rf "$A"
 mkdir -p "$A/Contents/MacOS" "$A/Contents/Resources"
 cp target/release/Tine73 "$A/Contents/MacOS/"
 cp -R assets "$A/Contents/Resources/sons"
-cp CREDITS.md "$A/Contents/Resources/"
+cp CREDITS.md LICENCES.txt "$A/Contents/Resources/"
 if [ ! -f outils/Tine73.icns ]; then
   I=target/Tine73.iconset; mkdir -p "$I"
   cargo run --release --locked --example icone -- "$I/icon_512x512@2x.png"
@@ -43,5 +43,5 @@ cat > "$A/Contents/Info.plist" <<P
 P
 codesign --force --sign - "$A"
 codesign --verify --strict "$A"
-cp LISEZMOI.txt dist/
+cp LISEZMOI.txt CREDITS.md LICENCES.txt dist/
 du -sh "$A"

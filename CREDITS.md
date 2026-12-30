@@ -10,7 +10,7 @@ Greg Sullivan : « E-Pianos » (Wurlitzer EP200, Hohner Pianet T, Yamaha CP80), 
 https://github.com/sfzinstruments/GregSullivan.E-Pianos
 Utilisé par : Wurlitzer EP200, Pianet T, CP80
 
-Alexander Holm : « Salamander Grand Piano » V3 (Yamaha C5), licence CC BY 3.0
+Alexander Holm : « Salamander Grand Piano » V3 (Yamaha C5), converti en SFZ par kinwie, licence CC BY 3.0
 https://github.com/sfzinstruments/SalamanderGrandPiano
 Utilisé par : Piano à queue, Piano cinéma
 
@@ -24,5 +24,8 @@ Textes des licences
 CC BY 3.0 : https://creativecommons.org/licenses/by/3.0/
 CC BY 4.0 : https://creativecommons.org/licenses/by/4.0/
 CC0 1.0 : https://creativecommons.org/publicdomain/zero/1.0/
+
+Bibliothèques et polices du programme : liste et textes des licences dans LICENCES.txt, fourni avec Tine73.
+https://github.com/aliiiimc/Piano-VST
 
 Les autres sons sont calculés par Tine73. Les noms Rhodes, Fender, Wurlitzer, Hohner, Pianet, Clavinet, Yamaha et Leslie appartiennent à leurs propriétaires ; Tine73 n'est pas lié à eux.

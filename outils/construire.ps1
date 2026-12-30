@@ -9,7 +9,7 @@ if (Test-Path $d) { Remove-Item $d -Recurse -Force }
 New-Item -ItemType Directory -Force $d | Out-Null
 Copy-Item "target\release\Tine73.exe" $d
 Copy-Item assets "$d\sons" -Recurse
-Copy-Item CREDITS.md, LISEZMOI.txt $d
+Copy-Item CREDITS.md, LICENCES.txt, LISEZMOI.txt $d
 $zip = "$d.zip"
 if (Test-Path $zip) { Remove-Item $zip -Force }
 Compress-Archive $d $zip -CompressionLevel Fastest

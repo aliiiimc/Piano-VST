@@ -61,7 +61,9 @@ Le mode d'emploi est dans [LISEZMOI.txt](LISEZMOI.txt).
 | `outils/construire.sh`, `outils/construire.ps1` | Construction pour macOS, pour Windows |
 | `examples/` | Outils : préparation des sons, mesures, icône, morceau de démonstration (`preparer` et `faux_mpk` : Mac seulement) |
 
-## Crédits des enregistrements
+## Licences et crédits
+
+### Enregistrements
 
 Les enregistrements du dossier `assets/` appartiennent à leurs auteurs et gardent leur propre licence. Ils ont été modifiés : sélection, conversion, niveaux, justesse.
 
@@ -70,7 +72,13 @@ Les enregistrements du dossier `assets/` appartiennent à leurs auteurs et garde
 | Hugo Kant | [Fender Rhodes Seventy Three](https://hugokant.com/samples/fender-rhodes) v1.2 | `hugo` | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | Jeff Learman | [jRhodes3d](https://github.com/sfzinstruments/jlearman.jRhodes3d) | `jrhodes` | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Greg Sullivan | [E-Pianos](https://github.com/sfzinstruments/GregSullivan.E-Pianos), SFZ par kinwie | `wurlitzer`, `pianet`, `cp80` | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
-| Alexander Holm | [Salamander Grand Piano](https://github.com/sfzinstruments/SalamanderGrandPiano) V3 | `queue` | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| Alexander Holm | [Salamander Grand Piano](https://github.com/sfzinstruments/SalamanderGrandPiano) V3, SFZ par kinwie | `queue` | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | Versilian Studios | [VCSL](https://github.com/sgossner/VCSL) | `droit` | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+
+La liste des sons qui utilisent chaque enregistrement est dans [CREDITS.md](CREDITS.md), aussi visible dans l'application (bouton Crédits).
+
+### Bibliothèques et polices
+
+Tine73 utilise des bibliothèques Rust libres, dont [egui](https://github.com/emilk/egui), [cpal](https://github.com/RustAudio/cpal) et [midir](https://github.com/Boddlnagg/midir). La liste complète et le texte de chaque licence sont dans [LICENCES.txt](LICENCES.txt), fourni avec l'application.
 
 Les marques citées appartiennent à leurs propriétaires. Tine73 n'est pas lié à elles.
