@@ -63,6 +63,8 @@ Le mode d'emploi est dans [LISEZMOI.txt](LISEZMOI.txt).
 
 ## Licences et crédits
 
+Le code de Tine73 est open source, sous [licence MIT](LICENSE). Les enregistrements et les bibliothèques gardent leurs propres licences, ci-dessous. La musique que tu fais avec Tine73 t'appartient.
+
 ### Enregistrements
 
 Les enregistrements du dossier `assets/` appartiennent à leurs auteurs et gardent leur propre licence. Ils ont été modifiés : sélection, conversion, niveaux, justesse.
